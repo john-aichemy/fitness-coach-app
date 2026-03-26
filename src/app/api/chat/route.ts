@@ -1,10 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
-  const webhookUrl = process.env.N8N_WEBHOOK_URL;
-  if (!webhookUrl) {
-    return NextResponse.json({ error: "Webhook not configured" }, { status: 500 });
-  }
+  const webhookUrl = "https://n8n.srv1501250.hstgr.cloud/webhook/fitness-coach";
 
   let body: { message: string; sessionId: string };
   try {
